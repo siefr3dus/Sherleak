@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/custom.css">
+    <title>Sherleak</title>
+</head>
+<body>
+    <div class="container py-4" id="testing">
+        <div class="row justify-content-center">
+            <div class="col-12 col-xl-10">
+                <div class="mb-4">
+                    <h1 class="h3 mb-2">Sherleak</h1>
+                    <p class="text-muted mb-0">
+                        Compare two URLs against the full leak set in this browser. A red result means that
+                        the corresponding check produced different observable behavior for the two endpoints.
+                    </p>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <form id="compareForm" novalidate>
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label for="urlAInput">URL A</label>
+                                    <input
+                                        id="urlAInput"
+                                        type="url"
+                                        class="form-control"
+                                        placeholder="https://target.example/path?query=a"
+                                        required
+                                    >
+                                    <small class="form-text text-muted">Use a full <code>http://</code> or <code>https://</code> URL.</small>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label for="urlBInput">URL B</label>
+                                    <input
+                                        id="urlBInput"
+                                        type="url"
+                                        class="form-control"
+                                        placeholder="https://target.example/path?query=b"
+                                        required
+                                    >
+                                    <small class="form-text text-muted">The checks run against both URLs one after the other.</small>
+                                </div>
+                            </div>
+
+                            <div class="d-flex flex-wrap align-items-center">
+                                <button class="btn btn-primary mr-2 mb-2" id="runComparisonBtn" type="submit">
+                                    Run All Checks
+                                </button>
+                                <button class="btn btn-outline-secondary mb-2" id="resetResultsBtn" type="button">
+                                    Clear Results
+                                </button>
+                            </div>
+                        </form>
+
+                        <p class="small text-muted mb-3" id="statusMessage">
+                            Results will appear below once you run the comparison.
+                        </p>
+
+                        <div class="row" id="targetSummary">
+                            <div class="col-lg-6 mb-2">
+                                <div class="border rounded bg-light p-3 h-100">
+                                    <div class="small text-uppercase text-muted">URL A</div>
+                                    <code id="targetUrlA">Not set</code>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 mb-2">
+                                <div class="border rounded bg-light p-3 h-100">
+                                    <div class="small text-uppercase text-muted">URL B</div>
+                                    <code id="targetUrlB">Not set</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <span class="badge badge-danger mr-2 mb-2" id="differentCount">Difference detected: 0</span>
+                    <span class="badge badge-success mr-2 mb-2" id="sameCount">Same result: 0</span>
+                    <span class="badge badge-warning mr-2 mb-2" id="errorCount">Same failure: 0</span>
+                    <span class="badge badge-secondary mr-2 mb-2" id="idleCount">Not run: 0</span>
+                </div>
+
+                <p class="small text-muted">UA: <code id="appVersionField"></code></p>
+
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover">
+                        <thead class="thead-light">
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Technique</th>
+                                <th scope="col">Category</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">URL A</th>
+                                <th scope="col">URL B</th>
+                                <th scope="col">Source</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leakTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="/src/testing.js"></script>
+</body>
+</html>

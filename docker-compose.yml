@@ -1,0 +1,39 @@
+name: sherleak
+
+services:
+  web:
+    build: ./nginx/
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./app:/var/www/html
+      - ./src:/var/www/html/src
+      - ~/logs/:/var/log/nginx/:rw
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/sherleak.conf:/etc/nginx/sites-enabled/sherleak.conf
+    depends_on: 
+       - phpfpm
+       - ws
+    networks:
+       - appnet
+
+
+  phpfpm:
+    image: php:fpm
+    restart: unless-stopped
+    volumes:
+      - ./app:/var/www/html:ro
+    networks:
+      - appnet
+
+  ws:
+    build: ./ws/
+    restart: unless-stopped
+    networks:
+      - appnet
+
+
+networks:
+  appnet:
+    name: appnet

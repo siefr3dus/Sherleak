@@ -1,0 +1,61 @@
+html {
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+body {
+    background: #f5f7fa;
+    color: #212529;
+}
+
+.container {
+    max-width: 1400px;
+}
+
+.card {
+    border: 0;
+    box-shadow: 0 0.75rem 2rem rgba(15, 23, 42, 0.08);
+}
+
+.table th,
+.table td {
+    vertical-align: top;
+}
+
+#leakTable td:first-child,
+#leakTable td:last-child,
+#leakTable th:first-child,
+#leakTable th:last-child {
+    white-space: nowrap;
+}
+
+#statusMessage {
+    min-height: 1.25rem;
+}
+
+#targetSummary code,
+#appVersionField {
+    display: block;
+    white-space: normal;
+    word-break: break-all;
+}
+
+.result-cell {
+    min-width: 15rem;
+    max-width: 20rem;
+    font-family: Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 0.85rem;
+    white-space: normal;
+    word-break: break-word;
+}
+
+.technique-name {
+    font-weight: 600;
+}
+
+.technique-description {
+    display: block;
+    margin-top: 0.25rem;
+    color: #6c757d;
+    font-size: 0.875rem;
+}
